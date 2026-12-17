@@ -92,9 +92,15 @@
   </url>
   <url>
     <loc>https://creditintuition.github.io/risk/</loc>
-    <lastmod>2026-08-26</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://creditintuition.github.io/risk/lgd-is-not-what-it-seems.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://creditintuition.github.io/risk/ltv-more-than-recovery-ratio.html</loc>

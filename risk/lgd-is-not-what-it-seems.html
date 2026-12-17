@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LGD is not what it seems &mdash; creditintuition</title>
+<meta name="description" content="Recovery over POS is a flow number that hides aging inventory, untraced vehicles and mismatched write-offs. Separately, practices from book-value inventory to financed resale and related-party buybacks skew the loss data itself. Two problems, and how to track and fix each.">
+<meta name="author" content="Saket Anand">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0B6E5F">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LGD is not what it seems &mdash; creditintuition">
+<meta property="og:description" content="Recovery over POS is a flow number that hides aging inventory, untraced vehicles and mismatched write-offs. Separately, practices from book-value inventory to financed resale and related-party buybacks skew the loss data itself. Two problems, and how to track and fix each.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2022%2022%27%3E%3Cpath%20d%3D%27M2%2018%20C7%2018%208%206%2020%204%27%20stroke%3D%27%230B6E5F%27%20stroke-width%3D%272%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27/%3E%3Ccircle%20cx%3D%2720%27%20cy%3D%274%27%20r%3D%272%27%20fill%3D%27%230B6E5F%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css?v=20260925">
+</head>
+<body data-page="article" data-section="risk">
+<main><div class="wrap"><div class="lib"><article id="content" class="doc"><div class="eyebrow">working note · risk</div><h1>LGD is not what it seems</h1><div class="meta"><span>8 min</span><span>two problems: how LGD is measured, and what skews the data</span></div>
+
+<p>There are two problems with LGD. The first is the wrong way of looking at it. The second is practices equivalent to hiding losses, which skew the data itself.</p>
+<figure class="slidefig"><img loading="lazy" src="/assets/risk/lgd/two-problems.png" alt="Reported LGD misleads for two reasons: the wrong way of looking at LGD, and hidden losses that skew the data, each with its fix"><p class="srcnote">Figure 1: Two problems with reported LGD, and the fix for each</p></figure>
+
+<h2>Problem 1: The wrong way of looking at LGD</h2>
+<h3>The flow number</h3>
+<p>LGD is typically defined as recovery over POS. In practice it is a flow number: the POS of vehicles sold in a period against the amount recovered in that period. This does not give the right picture. Sales are typically of newer or recently repossessed vehicles, so the number tells only part of the story and hides the fact that unsold inventory could be aging.</p>
+<figure class="slidefig"><img loading="lazy" src="/assets/risk/lgd/what-recovery-captures.png" alt="Defaulted loans split into repossessed and not-traced vehicles; only sold repossessed vehicles are captured in recovery over POS"><p class="srcnote">Figure 2: Recovery over POS captures only the vehicles that were sold</p></figure>
+
+<h3>Untraced vehicles</h3>
+<p>LGD is often computed only on the pool of repossessed vehicles. Defaults where the vehicle was never repossessed, because it was not traced, scrapped or sold off, are close to a 100% loss, yet they sit outside this pool. LGD should be measured on all defaults, not only on repossessed vehicles.</p>
+
+<h3>Settlements and write-offs</h3>
+<p>LGD is also understated when the numerator and the denominator do not cover the same loans. Two simple examples:</p>
+<p><b>Example 1, settlement waiver.</b> A loan with POS of &#8377;1,00,000 defaults. The borrower settles by paying &#8377;60,000, and &#8377;40,000 is waived. If the waiver is booked as a write-off outside the LGD data, the account shows &#8377;60,000 recovered against &#8377;60,000 outstanding: 100% recovery and 0% LGD. The true LGD is 40%.</p>
+<p><b>Example 2, recovery after write-off.</b> A defaulted loan of &#8377;1,00,000 is written off and drops out of the denominator. Later, &#8377;20,000 is recovered on it and counted in the numerator.</p>
+<div class="tbl-wrap"><table class="ci"><thead><tr><th></th><th>Reported</th><th>Correct</th></tr></thead><tbody>
+<tr><td><b>Recovery (numerator)</b></td><td class="num">&#8377;6,00,000 + &#8377;20,000</td><td class="num">&#8377;6,00,000 + &#8377;20,000</td></tr>
+<tr><td><b>Defaulted POS (denominator)</b></td><td class="num">&#8377;10,00,000</td><td class="num">&#8377;10,00,000 + &#8377;1,00,000</td></tr>
+<tr><td><b>Recovery rate</b></td><td class="num">62%</td><td class="num">56%</td></tr>
+<tr><td><b>LGD</b></td><td class="num">38%</td><td class="num">44%</td></tr>
+</tbody></table></div>
+<p class="srcnote">Table 1: Post-write-off recovery counted without the written-off loan (illustrative)</p>
+<p>The fix is to keep the same loans in the numerator and the denominator, and to reconcile LGD with total write-offs and waivers on those loans.</p>
+
+<h3>Tracking the base problem</h3>
+<p>First, track the aging of repossessed inventory. Otherwise we do not know what has happened to the vehicles that have not been sold.</p>
+<p>Second, for a like-for-like comparison, look at the vintage curve of POS recovered, where the vintage is defined by repossession month.</p>
+<figure class="slidefig"><img loading="lazy" src="/assets/risk/lgd/vintage-by-repo-month.png" alt="Schematic vintage curves of cumulative POS recovered by months since repossession, one curve per repossession month"><p class="srcnote">Figure 3: Vintage curve of POS recovered, cohorted by repossession month (schematic)</p></figure>
+
+<h2>Problem 2: Hidden losses that skew the data</h2>
+<h3>Inventory held at book value</h3>
+<p>Repossessed inventory is not booked at market value. The vehicle stays at its carrying value until it is sold, so the sale is delayed to avoid booking the loss. This links directly to the aging problem in Problem 1.</p>
+<figure class="slidefig"><img loading="lazy" src="/assets/risk/lgd/book-vs-realisable-value.png" alt="Schematic: carrying value stays flat while realisable value falls over months held; the gap is loss not yet booked"><p class="srcnote">Figure 4: The gap between book and realisable value grows while the sale is delayed (schematic)</p></figure>
+
+<h3>Complex corporate structure</h3>
+<p>A lending company and a separate liquidation company are created. The liquidation company buys defaulted vehicles from the NBFC at predetermined prices and then sells them at a loss. This loss does not flow to the lending company; it is shown as a loss in another company.</p>
+<figure class="slidefig"><img loading="lazy" src="/assets/risk/lgd/liquidation-company.png" alt="Lending company sells repossessed vehicles to a liquidation company at a predetermined price; the liquidation company sells at a loss and records it"><p class="srcnote">Figure 5: A liquidation company absorbs the loss outside the lending company</p></figure>
+
+<h3>Related-party buyback</h3>
+<p>A related dealer or DSA buys repossessed stock at a set price. The loss is compensated through side arrangements, such as volume commitments or a later sell-back. This is the same route as the liquidation company, without a group entity.</p>
+<figure class="slidefig"><img loading="lazy" src="/assets/risk/lgd/related-party-buyback.png" alt="NBFC sells repossessed vehicles to a related dealer at a set price; the dealer sells at a loss and is compensated through side arrangements"><p class="srcnote">Figure 6: A related party buys at a set price and is compensated outside the transaction</p></figure>
+
+<h3>Financed resale</h3>
+<p>Losses can also be financed. The vehicle value is inflated in the second-hand sale, and the resale is financed through a higher loan amount to cover the loss on the first defaulted loan. This is very close to evergreening.</p>
+<figure class="slidefig"><img loading="lazy" src="/assets/risk/lgd/financed-resale.png" alt="Repossessed vehicle resold at an inflated value and financed at a higher loan amount and LTV, covering the first-loan loss"><p class="srcnote">Figure 7: Inflated resale value and a higher loan amount cover the first loss</p></figure>
+<p>In co-lending, the lenders at the back end are swapped to make this look more legal: it is not the same entity evergreening, because someone else is giving the loan. The actual losses, however, accrue to the originator through the FLDG.</p>
+<figure class="slidefig"><img loading="lazy" src="/assets/risk/lgd/co-lending-lender-swap.png" alt="Originator swaps back-end co-lenders; resale is financed at higher loan, inflated price and higher LTV; losses return to the originator via FLDG"><p class="srcnote">Figure 8: In co-lending, swapped lenders mask a loss that returns to the originator via FLDG</p></figure>
+
+<h3>Detecting and fixing it</h3>
+<p>The cleanest check is to compare the value of second-hand vehicles sold for cash with those sold on a loan. If the difference is systematic, the RCU function needs to evaluate what is really happening.</p>
+<p>The fixes are:</p>
+<ul>
+<li>Cap the LTV on second-hand sales of repossessed vehicles.</li>
+<li>Use an independent valuation company.</li>
+<li>To stop evergreening outright, accept only cash sales for repossessed vehicles.</li>
+<li>Mark repossessed inventory to market value, so delaying the sale does not defer the loss.</li>
+<li>Review who buys repossessed stock: high concentration in a few buyers, or any related-party link, needs review.</li>
+</ul>
+<figure class="slidefig"><img loading="lazy" src="/assets/risk/lgd/detection-and-controls.png" alt="Cash-sale and loan-sale values compared; a systematic gap goes to RCU evaluation; controls listed below"><p class="srcnote">Figure 9: Cash vs loan sale value check, RCU escalation and controls</p></figure>
+
+<h2>Who verifies what</h2>
+<p>Each line of defence has a part to play, shown here with simple examples.</p>
+<div class="tbl-wrap"><table class="ci"><thead><tr><th>Line of defence</th><th>Role</th><th>Example</th></tr></thead><tbody>
+<tr><td><b>First line (collections, remarketing)</b></td><td>Runs the controls</td><td>Refuses a resale loan above the LTV cap and uses the independent valuer&rsquo;s price.</td></tr>
+<tr><td><b>Second line (risk)</b></td><td>Measures and monitors</td><td>A monthly report shows loan-financed resales priced well above cash sales of the same model; risk flags it to RCU.</td></tr>
+<tr><td><b>Third line (internal audit)</b></td><td>Tests and challenges</td><td>Finds that a group liquidation company buys all repossessed stock at predetermined prices, and reports it to the audit committee.</td></tr>
+</tbody></table></div>
+<p class="srcnote">Table 2: Who verifies what</p>
+<p>Problem 1 is mainly second-line work: it needs ongoing measurement, not a yearly audit finding. Problem 2, where losses are hidden through structures approved by management, needs independent assurance from the third line.</p>
+
+<div class="author"><div class="avatar">SA</div><div><div style="font-size:15px">Saket Anand</div><div style="font-size:13px;color:var(--muted)">Quantitative-risk practitioner</div></div></div></article><nav id="sidenav" class="libnav" aria-label="Sections"></nav></div></div></main>
+<script src="/assets/app.js?v=20260925" defer></script>
+</body>
+</html>
